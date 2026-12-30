@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="magic-cut-token" content="__TOKEN__">
+  <title>Magic Cut</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<main>
+  <header><span class="icon" aria-hidden="true">✦</span><div><h1>Magic Cut</h1><p>Split MP3 albums into individual tracks.</p></div></header>
+  <section>
+    <h2>1 &nbsp; Source</h2>
+    <label>MP3 albums <input id="audioFiles" type="file" accept=".mp3,audio/mpeg" multiple></label>
+    <p class="hint">Choose one or more albums. Files stay on this computer.</p>
+  </section>
+  <section>
+    <h2>2 &nbsp; Tracklists and artwork</h2>
+    <label>Timestamped TXT files <input id="listFiles" type="file" accept=".txt,text/plain" multiple></label>
+    <p class="hint">For a batch, use the same base name as each MP3. A single album can use any one TXT.</p>
+    <label>Cover image (optional) <input id="artFile" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png"></label>
+    <p class="hint">The selected image is embedded in every output. Existing artwork is kept when no image is selected.</p>
+  </section>
+  <section>
+    <h2>3 &nbsp; Settings</h2>
+    <div class="settings">
+      <label>Silence threshold (dB) <input id="threshold" type="number" min="-90" max="-10" value="-45"></label>
+      <label>Minimum gap (seconds) <input id="gap" type="number" min="0.1" max="30" step="0.05" value="0.75"></label>
+    </div>
+    <label class="check"><input id="titles" type="checkbox"> Use track titles in filenames</label>
+    <p class="hint">Silence settings apply to albums without a tracklist.</p>
+  </section>
+  <section id="review" hidden>
+    <h2>4 &nbsp; Review cuts</h2>
+    <p class="hint">Edit start times and titles before exporting. Preview plays near the selected boundary when the browser supports MP3 playback.</p>
+    <label>Album <select id="albumSelect"></select></label>
+    <p id="reviewInfo" class="hint"></p>
+    <div class="tableWrap">
+      <table><thead><tr><th>#</th><th>Start</th><th>Title</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+    <button id="addCut" type="button">Add cut</button>
+    <audio id="player" controls preload="metadata"></audio>
+  </section>
+  <section class="actions">
+    <button id="analyze" class="primary" type="button">Analyze albums</button>
+    <button id="export" class="primary" type="button" disabled>Magic Cut</button>
+    <button id="cancel" type="button" hidden>Cancel job</button>
+    <a id="download" class="primary" hidden>Download tracks ZIP</a>
+    <progress id="progress" max="1" value="0" hidden></progress>
+    <p id="status" role="status">Choose an MP3 to begin.</p>
+  </section>
+  <footer>Local processing with FFmpeg. Keep the terminal window open until you download the ZIP.</footer>
+</main>
+</body>
+</html>

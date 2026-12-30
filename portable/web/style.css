@@ -1,0 +1,36 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: #f3f1eb; color: #252522; font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+main { max-width: 880px; margin: 0 auto; padding: 24px; }
+header { display: flex; align-items: center; margin: 6px 0 24px; }
+.icon { display: inline-block; background: #f6bd26; color: white; border-radius: 14px; width: 56px; height: 56px; line-height: 56px; text-align: center; font-size: 34px; margin-right: 15px; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 32px; line-height: 1.15; }
+header p, .hint, footer { color: #62625a; }
+section { background: #fff; border: 1px solid #d6d3c9; border-radius: 12px; padding: 18px; margin: 12px 0; }
+h2 { font-size: 19px; margin-bottom: 12px; }
+label { display: block; font-weight: 600; margin: 9px 0 4px; }
+input, select, button, a.primary { font: inherit; }
+input[type=file] { display: block; font-weight: normal; max-width: 100%; margin-top: 6px; }
+input[type=number], input[type=text], select { border: 1px solid #bbb8ae; border-radius: 5px; padding: 7px; background: #fff; color: #252522; max-width: 100%; }
+input[type=number] { display: block; width: 120px; margin-top: 4px; }
+.settings { display: flex; flex-wrap: wrap; gap: 20px; }
+.check { font-weight: normal; }
+.hint, footer { font-size: 14px; margin-top: 5px; }
+button, a.primary { display: inline-block; border: 1px solid #bdb9af; border-radius: 7px; padding: 8px 14px; background: #faf9f5; color: #252522; cursor: pointer; text-decoration: none; }
+.primary { background: #f6bd26; border-color: #d9a31d; font-weight: 600; }
+button:disabled { opacity: .5; cursor: default; }
+.actions button, .actions a { margin: 0 6px 8px 0; }
+#status { overflow-wrap: break-word; }
+progress { display: block; width: 100%; margin: 10px 0; }
+.tableWrap { overflow-x: auto; margin: 12px 0; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 5px; border-bottom: 1px solid #e5e1d9; }
+td input { width: 100%; }
+td:first-child { width: 36px; }
+td:nth-child(2) { width: 110px; }
+td:last-child { white-space: nowrap; }
+td button { padding: 5px 8px; margin-right: 3px; }
+audio { display: block; max-width: 100%; margin-top: 12px; }
+footer { padding: 8px 2px 20px; }
+@media (max-width: 540px) { main { padding: 10px; } section { padding: 12px; } }

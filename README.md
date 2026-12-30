@@ -1,11 +1,24 @@
 # Magic Cut
 
-A native macOS app for splitting long MP3 albums into individual tracks. Magic Cut uses FFmpeg locally to export tracks without another lossy encode.
+A local MP3 album splitter. Magic Cut uses FFmpeg to export tracks without another lossy encode. Choose the native Mac app or the portable browser and command-line interface.
 
 ...basically i got tired of manually rewinding the track to my favorite jams
    ...and also got too lazy to cut out the samples myself with quicktime, or fission, or audacity, etc.
 
 why not make an app to help do it for me?
+
+## Platforms
+
+| Version | How to run | Status |
+| --- | --- | --- |
+| macOS Apple Silicon and Intel | SwiftUI app, built with `./build-app.sh` | macOS 13+ |
+| Universal macOS | `./build-app.sh universal` | One app for arm64 and x86_64 |
+| Linux | `python3 portable/magic_cut.py serve` | Portable source, no Python packages required |
+| Windows | `python portable\magic_cut.py serve` | Portable browser and CLI |
+| Windows XP | `portable\start-web.bat` or the CLI with Python 3.4 | Experimental, requires an XP-compatible FFmpeg build and VM validation |
+| Browser | Start the local server, then open the printed address | Local processing, no cloud upload |
+
+See [platform setup and compatibility](docs/PLATFORMS.md) for prerequisites, batch commands, XP limitations and release instructions.
 
 ## Features
 
@@ -16,7 +29,7 @@ why not make an app to help do it for me?
 - Name files after the source with a track number, or use numbered track titles.
 - Keep existing outputs safe by adding a suffix when a filename already exists.
 
-## Requirements
+## Native macOS requirements
 
 - macOS 13 or later
 - FFmpeg and ffprobe installed locally
@@ -24,13 +37,29 @@ why not make an app to help do it for me?
 
 With Homebrew, install FFmpeg with `brew install ffmpeg`. The app checks the usual Homebrew locations and the launch environment's PATH.
 
-## Build
+## Build the native Mac app
 
 From the repository directory, run
 
     ./build-app.sh
 
 The app bundle is created at `dist/Magic Cut.app`. The script creates an ad-hoc signature for local use. Full Xcode is optional when the installed command-line tools include the macOS SDK and SwiftUI.
+
+Use `./build-app.sh x86_64` for Intel, `./build-app.sh arm64` for Apple Silicon, or `./build-app.sh universal` for both. FFmpeg and ffprobe must be installed for the architecture running the app.
+
+## Browser and Linux quick start
+
+With Python 3 and FFmpeg installed, run
+
+    python3 portable/magic_cut.py serve
+
+The browser opens a local page. Choose albums and optional TXT files and artwork, analyze, review cuts, then select **Magic Cut** and download the ZIP. Keep the terminal open until the download finishes. On Windows, use `python` or `portable\start-web.bat`.
+
+For a folder of albums, use the CLI
+
+    python3 portable/magic_cut.py split /path/to/albums --output /path/to/output --silence
+
+Matching TXT files take precedence over silence detection. See [platform setup](docs/PLATFORMS.md) for options.
 
 ## Use
 
@@ -107,6 +136,9 @@ The checks cover timestamp and silence parsing, a synthetic FFmpeg round trip, a
 - `Sources/CutCore` contains parsing, FFmpeg execution, and export.
 - `Sources/MagicCut` contains the SwiftUI interface.
 - `Sources/CutCoreChecks` contains the command-line checks.
+- `portable/` contains the Python engine, CLI, local browser UI and tests.
+- `docs/PLATFORMS.md` documents setup and compatibility.
+- `.github/workflows/platform-builds.yml` provides manually triggered platform builds.
 
 ## Distribution
 

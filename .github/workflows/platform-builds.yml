@@ -1,0 +1,57 @@
+name: Platform builds
+
+# Run manually to control usage on private repositories.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install FFmpeg on Linux
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install FFmpeg on macOS
+        if: runner.os == 'macOS'
+        run: brew install ffmpeg
+      - name: Install FFmpeg on Windows
+        if: runner.os == 'Windows'
+        run: choco install ffmpeg --no-progress -y
+      - name: Verify FFmpeg
+        run: ffmpeg -version && ffprobe -version
+      - name: Run portable tests
+        run: python -m unittest discover -s portable/tests -v
+
+  mac:
+    strategy:
+      matrix:
+        include:
+          - os: macos-15
+            arch: arm64
+          - os: macos-15-intel
+            arch: x86_64
+          - os: macos-15
+            arch: universal
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build app
+        run: ./build-app.sh ${{ matrix.arch }}
+      - name: Verify architecture
+        run: lipo -info "dist/Magic Cut.app/Contents/MacOS/MagicCut"
+      - name: Archive app
+        run: ditto -c -k --sequesterRsrc --keepParent "dist/Magic Cut.app" "dist/Magic-Cut-${{ matrix.arch }}.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Magic-Cut-macOS-${{ matrix.arch }}
+          path: dist/Magic-Cut-${{ matrix.arch }}.zip

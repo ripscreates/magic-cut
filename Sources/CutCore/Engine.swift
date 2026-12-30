@@ -5,14 +5,23 @@ public struct ToolPaths: Sendable {
     public let ffprobe: URL
 
     public static func discover() throws -> ToolPaths {
-        let env = ProcessInfo.processInfo.environment["PATH"]?.split(separator: ":").map(String.init) ?? []
+        let environment = ProcessInfo.processInfo.environment
+        let env = environment["PATH"]?.split(separator: ":").map(String.init) ?? []
+        #if arch(x86_64)
+        let dirs = ["/usr/local/bin", "/opt/homebrew/bin", "/usr/bin"] + env
+        #else
         let dirs = ["/opt/homebrew/bin", "/usr/local/bin", "/usr/bin"] + env
+        #endif
         func find(_ name: String) -> URL? {
-            dirs.map { URL(fileURLWithPath: $0).appendingPathComponent(name) }
+            if let override = environment["MAGIC_CUT_" + name.uppercased()] {
+                return FileManager.default.isExecutableFile(atPath: override)
+                    ? URL(fileURLWithPath: override) : nil
+            }
+            return dirs.map { URL(fileURLWithPath: $0).appendingPathComponent(name) }
                 .first { FileManager.default.isExecutableFile(atPath: $0.path) }
         }
         guard let ffmpeg = find("ffmpeg"), let ffprobe = find("ffprobe") else {
-            throw CutError("FFmpeg and ffprobe were not found. Install FFmpeg with Homebrew or place both tools in /opt/homebrew/bin.")
+            throw CutError("FFmpeg and ffprobe were not found. Install FFmpeg with Homebrew or add both tools to PATH.")
         }
         return ToolPaths(ffmpeg: ffmpeg, ffprobe: ffprobe)
     }
