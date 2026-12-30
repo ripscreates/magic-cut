@@ -2,6 +2,11 @@
 
 A native macOS app for splitting long MP3 albums into individual tracks. Magic Cut uses FFmpeg locally to export tracks without another lossy encode.
 
+...basically i got tired of manually rewinding the track to my favorite jams
+   ...and also got too lazy to cut out the samples myself with quicktime, or fission, or audacity, etc.
+
+why not make an app to help do it for me?
+
 ## Features
 
 - Choose or drag in an MP3 album, or process a folder of albums.
