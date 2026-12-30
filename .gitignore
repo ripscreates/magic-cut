@@ -5,3 +5,5 @@ dist/
 .DS_Store
 *.xcuserstate
 xcuserdata/
+# Original screenshots may contain local paths. Publish the sanitized copies.
+/docs/screenshots/magic-cut-screenshot*.png

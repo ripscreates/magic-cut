@@ -52,7 +52,36 @@ Default filenames look like `Album - 01.mp3`. The title option produces names su
 
 ## Screenshots
 
-Screenshot assets can be placed in `docs/screenshots/`. The intended views are the import screen, cut review, export progress, and resulting tracks in Finder.
+### Import and configure
+
+Choose an album, add a tracklist and artwork, and set the export folder.
+
+![Magic Cut import and metadata screen](docs/screenshots/01-import.png)
+
+### Review cuts
+
+Edit start times and titles, preview boundaries, and save the reviewed cuts.
+
+![Review cuts dialog](docs/screenshots/02-review.png)
+
+### Export and verify
+
+<details>
+<summary>See the reviewed, exporting, and finished states</summary>
+
+![Reviewed cuts ready for export](docs/screenshots/03-reviewed.png)
+
+![Export progress](docs/screenshots/04-export.png)
+
+![Completed export](docs/screenshots/05-finished.png)
+
+</details>
+
+The exported tracks appear in Finder with numbered filenames and embedded artwork.
+
+![Exported MP3 tracks in Finder](docs/screenshots/06-output.png)
+
+Local paths have been hidden in the screenshots.
 
 ## Limitations
 
